@@ -22,7 +22,7 @@ export type CarePlan = {
 export const CARE_PLANS: CarePlan[] = [
 	{
 		slug: "care",
-		hours: "Up to 1 hour a month",
+		hours: "Up to 1 hour of changes a month",
 		mauve: true,
 		name: "Care",
 		price: "£60",
@@ -36,7 +36,7 @@ export const CARE_PLANS: CarePlan[] = [
 	},
 	{
 		slug: "growth",
-		hours: "Up to 7 hours a month",
+		hours: "Up to 7 hours of changes a month",
 		name: "Growth",
 		price: "£240",
 		priceNote: "per month",
@@ -50,7 +50,7 @@ export const CARE_PLANS: CarePlan[] = [
 	},
 	{
 		slug: "pro",
-		hours: "Up to 14 hours a month",
+		hours: "Up to 14 hours of changes a month",
 		mauve: true,
 		name: "Pro",
 		price: "£450",
