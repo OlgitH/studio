@@ -20,12 +20,12 @@ export default function CarePlanCards() {
 				platforms too, with a plan tailored to you.
 			</p>
 
-			<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+			<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
 				{CARE_PLANS.map((plan) => (
 					<div
 						key={plan.name}
 						className={`relative flex flex-col rounded-2xl p-6 ${
-							plan.wide ? "sm:col-span-2 xl:col-span-4" : ""
+							plan.wide ? "sm:col-span-2 xl:col-span-3" : ""
 						} ${
 							plan.featured
 								? "bg-[var(--color-highlight)] text-[#120d0d]"
@@ -58,9 +58,6 @@ export default function CarePlanCards() {
 									<span>{feature}</span>
 								</li>
 							))}
-							{/* No tick: this isn't included in the price. pl-5 keeps it
-							in line with the ticked items' text. */}
-							{plan.note && <li className="pl-5 opacity-70">{plan.note}</li>}
 						</ul>
 						<Link
 							href={`/plan-your-website?plan=${plan.slug}`}
@@ -80,8 +77,8 @@ export default function CarePlanCards() {
 
 			<ul className="mt-6 space-y-1 text-sm text-white/70">
 				<li>
-					Plus (4 hours, £150) and Partner (28 hours, £800) plans also
-					available.
+					Plus (up to 4 hours, £150) and Partner (up to 28 hours, £800) plans
+					also available.
 				</li>
 				<li>
 					All plans can be cancelled at any time. Unused hours don&apos;t roll

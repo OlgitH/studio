@@ -12,7 +12,7 @@ import FaqAccordion from "../components/FaqAccordion";
 export const metadata: Metadata = {
 	title: "Pricing | Greencrown Studio",
 	description:
-		"How much does a website cost? Fixed, time-based quotes for website builds, and WordPress care plans from £15 a month, with tailored plans for custom-built sites. Book a free website review.",
+		"How much does a website cost? Fixed, time-based quotes for website builds, and WordPress care plans from £60 a month, with tailored plans for custom-built sites. Book a free website review.",
 	alternates: { canonical: "/pricing" },
 };
 
@@ -22,7 +22,7 @@ const faqs = [
 	{
 		question: "How much does a website cost?",
 		answer:
-			"Honestly? Nobody can say up front — it's a bit like asking how long a piece of string is, since every business needs something different. What we can tell you is how we price it: a fixed, time-based cost for building your site, agreed before any work starts, then a monthly plan from £15 a month if you want your site looked after and kept evolving.",
+			"Honestly? Nobody can say up front — it's a bit like asking how long a piece of string is, since every business needs something different. What we can tell you is how we price it: a fixed, time-based cost for building your site, agreed before any work starts, then a monthly care plan from £60 a month if you want your site looked after and kept evolving.",
 	},
 	{
 		question: "How is a website build priced?",
@@ -37,7 +37,7 @@ const faqs = [
 	{
 		question: "What happens after the site is built?",
 		answer:
-			"Most clients move on to a monthly care plan: Care (£60 a month, 1 hour), Growth (£240 a month, 7 hours) or Pro (£450 a month, 14 hours). Growth is the one we recommend for most businesses. Plus (£150, 4 hours) and Partner (£800, 28 hours) plans are also available, as is hosting-only Basic at £15 a month.",
+			"Most clients move on to a monthly care plan: Care (£60 a month, up to 1 hour), Growth (£240 a month, up to 7 hours) or Pro (£450 a month, up to 14 hours). Growth is the one we recommend for most businesses. Plus (£150, up to 4 hours) and Partner (£800, up to 28 hours) plans are also available.",
 	},
 	{
 		question: "Do you look after sites that aren't built on WordPress?",
@@ -52,7 +52,7 @@ const faqs = [
 	{
 		question: "What if I need more than my plan includes?",
 		answer:
-			"Work outside your plan is charged at £60 an hour. On Basic, if your site is hacked or breaks, getting it working again is charged at £60 an hour, and a hack clean-up typically takes 2 to 4 hours. Care and above include restoring from backup.",
+			"Work outside your plan is charged at £60 an hour. All care plans include restoring your site from backup if it breaks or is hacked. Any extra clean-up uses your monthly hours first, then is charged at £60 an hour.",
 	},
 	{
 		question: "Can you move my site to a new platform?",
@@ -92,20 +92,6 @@ const serviceSchema = {
 	// Care plan prices match the cards on the page (CarePlanCards); builds,
 	// tailored plans and training are quoted per client, so no price.
 	offers: [
-		{
-			"@type": "Offer",
-			name: "WordPress care plan: Basic",
-			description:
-				"Monthly WordPress hosting, one backup a month and automatic core security updates.",
-			priceCurrency: "GBP",
-			price: "15",
-			priceSpecification: {
-				"@type": "UnitPriceSpecification",
-				price: "15",
-				priceCurrency: "GBP",
-				unitText: "MONTH",
-			},
-		},
 		...[
 			{ name: "Care", price: "60", hours: 1 },
 			{ name: "Growth", price: "240", hours: 7 },
@@ -113,7 +99,7 @@ const serviceSchema = {
 		].map((plan) => ({
 			"@type": "Offer",
 			name: `WordPress care plan: ${plan.name}`,
-			description: `Monthly WordPress hosting, backups, updates and ${plan.hours} hour${plan.hours === 1 ? "" : "s"} of changes, content and SEO work.`,
+			description: `Monthly WordPress hosting, backups, updates and up to ${plan.hours} hour${plan.hours === 1 ? "" : "s"} of changes, content and SEO work.`,
 			priceCurrency: "GBP",
 			price: plan.price,
 			priceSpecification: {
@@ -180,7 +166,7 @@ export default function PricingPage() {
 						maintenance package to match.
 					</p>
 					<p className="mb-4 body-text">
-						Plans start at £15 a month. For a build, book a free website
+						Care plans start at £60 a month. For a build, book a free website
 						review and we&apos;ll come back with a clear, fixed price.
 					</p>
 					<p className="flex flex-wrap items-center gap-3 body-text">
