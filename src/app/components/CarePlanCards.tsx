@@ -9,8 +9,14 @@ import { CARE_PLANS } from "../lib/carePlans";
 // confirm it and pass it into the booking.
 
 export default function CarePlanCards() {
+	// id="care-plans": link straight here with #care-plans. scroll-mt leaves
+	// room above the heading when jumped to.
 	return (
-		<section aria-labelledby="care-plans-heading">
+		<section
+			id="care-plans"
+			aria-labelledby="care-plans-heading"
+			className="scroll-mt-24"
+		>
 			<h2 id="care-plans-heading" className="mb-2 text-2xl font-semibold">
 				WordPress care plans
 			</h2>
