@@ -25,6 +25,8 @@ export default function CarePlanCards() {
 					<div
 						key={plan.name}
 						className={`relative flex flex-col rounded-2xl p-6 ${
+							plan.wide ? "sm:col-span-2 xl:col-span-4" : ""
+						} ${
 							plan.featured
 								? "bg-[var(--color-highlight)] text-[#120d0d]"
 								: plan.grey
@@ -44,7 +46,11 @@ export default function CarePlanCards() {
 								<span className="text-sm opacity-70">{plan.priceNote}</span>
 							)}
 						</p>
-						<ul className="mb-6 flex-1 space-y-2 text-sm">
+						<ul
+							className={`mb-6 flex-1 text-sm ${
+								plan.wide ? "grid gap-2 sm:grid-cols-2" : "space-y-2"
+							}`}
+						>
 							{plan.features.map((feature) => (
 								<li key={feature} className="flex gap-2">
 									<span aria-hidden="true">✓</span>
@@ -55,6 +61,8 @@ export default function CarePlanCards() {
 						<Link
 							href={`/plan-your-website?plan=${plan.slug}`}
 							className={`inline-block rounded-full px-5 py-2 text-center whitespace-nowrap text-sm font-bold no-underline transition-colors ${
+								plan.wide ? "sm:self-start sm:px-10" : ""
+							} ${
 								plan.featured
 									? "bg-[#120d0d] text-white hover:bg-[#2a2424]"
 									: "bg-[#2a2424] text-[var(--color-highlight)] hover:bg-[#3a3333]"
@@ -68,8 +76,8 @@ export default function CarePlanCards() {
 
 			<ul className="mt-6 space-y-1 text-sm text-white/70">
 				<li>
-					Hosting-only Basic from £15 a month. Plus (4 hours, £150) and Partner
-					(28 hours, £800) plans also available.
+					Plus (4 hours, £150) and Partner (28 hours, £800) plans also
+					available.
 				</li>
 				<li>
 					All plans can be cancelled at any time. Unused hours don&apos;t roll

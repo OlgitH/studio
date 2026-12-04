@@ -12,10 +12,25 @@ export type CarePlan = {
 	featured?: boolean;
 	/** Card colour: lime when featured; otherwise light grey or white. */
 	grey?: boolean;
+	/** Spans the full row under the priced cards. */
+	wide?: boolean;
 	cta: string;
 };
 
 export const CARE_PLANS: CarePlan[] = [
+	{
+		slug: "basic",
+		name: "Basic",
+		price: "£15",
+		priceNote: "per month",
+		features: [
+			"Hosting",
+			"One backup a month",
+			"Automatic WordPress core security updates",
+			"Fixes, changes, plugin updates and hack recovery at £60 an hour",
+		],
+		cta: "Get started",
+	},
 	{
 		slug: "care",
 		grey: true,
@@ -23,7 +38,7 @@ export const CARE_PLANS: CarePlan[] = [
 		price: "£60",
 		priceNote: "per month",
 		features: [
-			"Hosting, weekly backups and security updates",
+			"Everything in Basic, with weekly backups",
 			"Plugin updates kept on top of",
 			"Restored from backup if it breaks or is hacked",
 			"1 hour of changes a month",
@@ -60,6 +75,7 @@ export const CARE_PLANS: CarePlan[] = [
 	},
 	{
 		slug: "tailored",
+		wide: true,
 		name: "Tailored",
 		price: "Let's talk",
 		priceNote: "",
