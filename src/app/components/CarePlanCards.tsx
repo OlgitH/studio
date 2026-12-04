@@ -29,8 +29,8 @@ export default function CarePlanCards() {
 						} ${
 							plan.featured
 								? "bg-[var(--color-highlight)] text-[#120d0d]"
-								: plan.grey
-									? "bg-[#e6e4e1] text-[#120d0d]"
+								: plan.mauve
+									? "bg-[#f1e8f2] text-[#120d0d]"
 									: "bg-white text-[#120d0d]"
 						}`}
 					>
@@ -40,12 +40,13 @@ export default function CarePlanCards() {
 							</span>
 						)}
 						<h3 className="text-xl font-bold">{plan.name}</h3>
-						<p className="mt-6 mb-6">
+						<p className="mt-6 mb-4">
 							<span className="text-3xl font-bold">{plan.price}</span>{" "}
 							{plan.priceNote && (
 								<span className="text-sm opacity-70">{plan.priceNote}</span>
 							)}
 						</p>
+						{plan.hours && <p className="mb-4 font-bold">{plan.hours}</p>}
 						<ul
 							className={`mb-6 flex-1 text-sm ${
 								plan.wide ? "grid gap-2 sm:grid-cols-2" : "space-y-2"
@@ -57,6 +58,9 @@ export default function CarePlanCards() {
 									<span>{feature}</span>
 								</li>
 							))}
+							{/* No tick: this isn't included in the price. pl-5 keeps it
+							in line with the ticked items' text. */}
+							{plan.note && <li className="pl-5 opacity-70">{plan.note}</li>}
 						</ul>
 						<Link
 							href={`/plan-your-website?plan=${plan.slug}`}

@@ -8,10 +8,14 @@ export type CarePlan = {
 	name: string;
 	price: string;
 	priceNote: string;
+	/** Monthly hours, shown in bold under the price (same spot on each card). */
+	hours?: string;
 	features: string[];
+	/** Shown after the features without a tick: something not included. */
+	note?: string;
 	featured?: boolean;
-	/** Card colour: lime when featured; otherwise light grey or white. */
-	grey?: boolean;
+	/** Card colour: lime when featured; otherwise light mauve or white. */
+	mauve?: boolean;
 	/** Spans the full row under the priced cards. */
 	wide?: boolean;
 	cta: string;
@@ -27,13 +31,14 @@ export const CARE_PLANS: CarePlan[] = [
 			"Hosting",
 			"One backup a month",
 			"Automatic WordPress core security updates",
-			"Fixes, changes, plugin updates and hack recovery at £60 an hour",
 		],
+		note: "Fixes, changes, plugin updates and hack recovery at £60 an hour",
 		cta: "Get started",
 	},
 	{
 		slug: "care",
-		grey: true,
+		hours: "1 hour a month",
+		mauve: true,
 		name: "Care",
 		price: "£60",
 		priceNote: "per month",
@@ -41,18 +46,17 @@ export const CARE_PLANS: CarePlan[] = [
 			"Everything in Basic, with weekly backups",
 			"Plugin updates kept on top of",
 			"Restored from backup if it breaks or is hacked",
-			"1 hour of changes a month",
 		],
 		cta: "Get started",
 	},
 	{
 		slug: "growth",
+		hours: "7 hours a month",
 		name: "Growth",
 		price: "£240",
 		priceNote: "per month",
 		features: [
 			"Everything in Care",
-			"7 hours a month",
 			"Design changes and new features",
 			"SEO content to help customers find you",
 		],
@@ -61,13 +65,13 @@ export const CARE_PLANS: CarePlan[] = [
 	},
 	{
 		slug: "pro",
-		grey: true,
+		hours: "14 hours a month",
+		mauve: true,
 		name: "Pro",
 		price: "£450",
 		priceNote: "per month",
 		features: [
 			"Everything in Growth",
-			"14 hours a month",
 			"Priority turnaround, within 2 working days",
 			"A monthly check-in call",
 		],
